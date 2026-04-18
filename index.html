@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipeline Pilot</title>
+  <meta
+    name="description"
+    content="A polished personal dashboard for tracking job applications, follow-ups, deadlines, and interview momentum."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Personal workflow system</p>
+        <h1>Pipeline Pilot</h1>
+        <p class="hero-text">
+          Stay on top of applications, interviews, deadlines, and follow-ups in
+          one calm control center.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button id="load-demo" class="button button-secondary" type="button">
+          Load Demo Data
+        </button>
+        <button id="clear-all" class="button button-ghost" type="button">
+          Reset Board
+        </button>
+      </div>
+    </header>
+
+    <section class="stat-grid" aria-label="Application summary">
+      <article class="stat-card panel">
+        <span class="stat-label">Total roles</span>
+        <strong id="total-count" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card panel">
+        <span class="stat-label">Active pipeline</span>
+        <strong id="active-count" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card panel">
+        <span class="stat-label">Interviewing</span>
+        <strong id="interview-count" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card panel">
+        <span class="stat-label">Needs attention</span>
+        <strong id="attention-count" class="stat-value">0</strong>
+      </article>
+    </section>
+
+    <main class="workspace-grid">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Capture</p>
+            <h2 id="form-title">Add or update an application</h2>
+          </div>
+          <p class="section-text">
+            Save the role, your stage, and your next move so nothing slips.
+          </p>
+        </div>
+
+        <form id="application-form" class="application-form">
+          <input id="application-id" type="hidden" />
+
+          <label>
+            Company
+            <input id="company" name="company" type="text" placeholder="Notion" required />
+          </label>
+
+          <label>
+            Role
+            <input
+              id="role"
+              name="role"
+              type="text"
+              placeholder="Product Operations Intern"
+              required
+            />
+          </label>
+
+          <div class="form-row">
+            <label>
+              Stage
+              <select id="stage" name="stage">
+                <option value="Wishlist">Wishlist</option>
+                <option value="Applied">Applied</option>
+                <option value="Assessment">Assessment</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </label>
+
+            <label>
+              Role type
+              <select id="type" name="type">
+                <option value="Internship">Internship</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Contract">Contract</option>
+                <option value="Freelance">Freelance</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Location
+              <input id="location" name="location" type="text" placeholder="Remote" />
+            </label>
+
+            <label>
+              Salary or stipend
+              <input id="salary" name="salary" type="text" placeholder="$20/hr or 6 LPA" />
+            </label>
+          </div>
+
+          <label>
+            Job link
+            <input id="link" name="link" type="url" placeholder="https://company.com/jobs/123" />
+          </label>
+
+          <div class="form-row">
+            <label>
+              Applied on
+              <input id="appliedDate" name="appliedDate" type="date" />
+            </label>
+
+            <label>
+              Next follow-up
+              <input id="followUpDate" name="followUpDate" type="date" />
+            </label>
+          </div>
+
+          <label>
+            Last contact date
+            <input id="lastContactDate" name="lastContactDate" type="date" />
+          </label>
+
+          <label>
+            Notes
+            <textarea
+              id="notes"
+              name="notes"
+              rows="4"
+              placeholder="Referral from Priya. Mention analytics project in interview."
+            ></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button id="save-button" class="button" type="submit">Save Application</button>
+            <button id="cancel-edit" class="button button-ghost hidden" type="button">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel board-panel" aria-labelledby="board-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Review</p>
+            <h2 id="board-title">Your pipeline board</h2>
+          </div>
+          <p class="section-text">
+            Search, filter, sort by urgency, and export your progress at any
+            point.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-field">
+            <span class="sr-only">Search applications</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search company, role, notes..."
+            />
+          </label>
+
+          <label>
+            <span class="toolbar-label">Stage</span>
+            <select id="stage-filter">
+              <option value="all">All stages</option>
+              <option value="Wishlist">Wishlist</option>
+              <option value="Applied">Applied</option>
+              <option value="Assessment">Assessment</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </label>
+
+          <label>
+            <span class="toolbar-label">Sort</span>
+            <select id="sort-by">
+              <option value="priority">Priority</option>
+              <option value="recent">Recently added</option>
+              <option value="follow-up">Closest follow-up</option>
+              <option value="company">Company A-Z</option>
+            </select>
+          </label>
+
+          <div class="toolbar-actions">
+            <button id="export-data" class="button button-secondary" type="button">
+              Export JSON
+            </button>
+            <button id="import-trigger" class="button button-ghost" type="button">
+              Import
+            </button>
+            <input id="import-file" type="file" accept=".json,application/json" hidden />
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <h3>No applications yet</h3>
+          <p>
+            Start with one real role, or load demo data to see the dashboard in
+            action.
+          </p>
+        </div>
+
+        <div id="application-list" class="application-list" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel insight-panel" aria-labelledby="insight-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Act</p>
+            <h2 id="insight-title">Momentum insights</h2>
+          </div>
+          <p class="section-text">
+            A quick view of what deserves attention first.
+          </p>
+        </div>
+
+        <section class="insight-block">
+          <h3>Stage breakdown</h3>
+          <div id="stage-breakdown" class="stage-breakdown"></div>
+        </section>
+
+        <section class="insight-block">
+          <h3>Priority list</h3>
+          <div id="priority-list" class="priority-list"></div>
+        </section>
+
+        <section class="insight-block">
+          <h3>Suggested next steps</h3>
+          <ul id="next-steps" class="next-steps"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
